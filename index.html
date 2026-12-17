@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mood="clear">
+  <main class="app">
+    <header class="bar">
+      <form id="search-form" class="search" role="search">
+        <label for="city" class="sr">City name</label>
+        <input id="city" type="text" placeholder="Search a city, e.g. Pune" autocomplete="off" required>
+        <button type="submit">Search</button>
+        <button type="button" id="locate" title="Use my location" aria-label="Use my location">Near me</button>
+      </form>
+      <div class="units" role="group" aria-label="Temperature unit">
+        <button type="button" data-unit="C" aria-pressed="true">°C</button>
+        <button type="button" data-unit="F" aria-pressed="false">°F</button>
+      </div>
+    </header>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="current" class="current" hidden>
+      <div>
+        <h1 id="place"></h1>
+        <p id="desc" class="desc"></p>
+      </div>
+      <div class="temp-block">
+        <img id="icon" alt="" width="100" height="100">
+        <span id="temp" class="temp"></span>
+      </div>
+      <dl class="facts">
+        <div><dt>Feels like</dt><dd id="feels"></dd></div>
+        <div><dt>Humidity</dt><dd id="humidity"></dd></div>
+        <div><dt>Wind</dt><dd id="wind"></dd></div>
+        <div><dt>Pressure</dt><dd id="pressure"></dd></div>
+      </dl>
+    </section>
+
+    <section id="forecast-wrap" hidden>
+      <h2>Next five days</h2>
+      <ul id="forecast" class="forecast"></ul>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
